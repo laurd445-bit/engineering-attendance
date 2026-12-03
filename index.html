@@ -17,6 +17,10 @@
       --pill-bg: #f1f5f9;
       --success-bg: #dcfce7;
       --success-border: #86efac;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
     }
 
     * {
@@ -38,7 +42,7 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 1020px;
       margin: 0 auto;
     }
 
@@ -147,12 +151,87 @@
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .dashboard-banner {
+      background: linear-gradient(135deg, #0f294a, #166534);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .dashboard-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .admin-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .subtab-btn {
+      width: auto;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .field-group {
@@ -188,10 +267,10 @@
     select,
     button {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
     }
 
     input.id-box {
@@ -281,9 +360,9 @@
       border: none;
       font-weight: 700;
       font-size: 1rem;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-radius: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
       cursor: pointer;
     }
 
@@ -311,6 +390,26 @@
       color: #991b1b;
     }
 
+    .pill-present {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--accent-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .pill-missing {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
     .lecture-meta {
       font-size: 0.86rem;
       color: var(--muted);
@@ -329,7 +428,7 @@
 
     .filters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -337,8 +436,9 @@
     .filters-grid label {
       display: block;
       margin-top: 0;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
+      color: #334155;
     }
 
     .filters-grid select, .filters-grid input {
@@ -356,31 +456,46 @@
 
     .action-btns {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    .pdf-btn, .export-btn {
+    .pdf-btn, .export-btn, .excel-btn {
       width: auto;
       padding: 7px 12px;
       margin-top: 0;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       border: none;
       color: #ffffff;
       cursor: pointer;
     }
 
     .pdf-btn { background: #dc2626; }
+    .excel-btn { background: #0f766e; }
     .export-btn { background: #16a34a; }
 
     .small-btn {
       width: auto;
-      padding: 6px 12px;
+      padding: 6px 11px;
       margin-top: 0;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       background: #e2e8f0;
       color: var(--text);
       border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .danger-btn {
+      width: auto;
+      padding: 6px 11px;
+      margin-top: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fca5a5;
       cursor: pointer;
     }
 
@@ -407,7 +522,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     th, td {
@@ -420,11 +535,22 @@
     th {
       background: #f8fafc;
       color: #334155;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    .roster-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-top: 10px;
     }
 
     @media print {
-      .nav-tabs, .filters-grid, .action-btns, .small-btn, .green-btn {
+      .nav-tabs, .filters-grid, .action-btns, .small-btn, .danger-btn, .green-btn, .admin-subtabs, .roster-form-grid {
         display: none !important;
       }
       body { background: #ffffff; padding: 0; }
@@ -457,7 +583,7 @@
 
     <div class="nav-tabs">
       <button type="button" id="tabSign" class="nav-btn active" onclick="switchTab('sign')">Attendance Mark</button>
-      <button type="button" id="tabRecords" class="nav-btn" onclick="switchTab('records')">Admin Records</button>
+      <button type="button" id="tabRecords" class="nav-btn" onclick="switchTab('records')">Admin Dashboard</button>
     </div>
 
     <div id="signView">
@@ -470,30 +596,69 @@
 
     <div id="recordsView" style="display: none;">
       <div class="card" id="lockScreen">
-        <h3 style="margin: 0 0 8px 0; color: var(--primary);">Admin Access</h3>
-        <p style="margin: 0 0 12px 0; font-size: 0.88rem; color: var(--muted);">Enter the admin PIN to view and export attendance records.</p>
-        <input type="password" id="pinInput" class="text-box" placeholder="Enter Admin PIN" />
-        <button type="button" class="green-btn" onclick="unlockRecords()">Unlock Records</button>
+        <h3 style="margin: 0 0 8px 0; color: var(--primary);">Lecturer / Class Rep Access</h3>
+        <p style="margin: 0 0 12px 0; font-size: 0.88rem; color: var(--muted);">Enter the admin PIN to open the Class Attendance Dashboard, manage students, and export reports.</p>
+        <input type="password" id="pinInput" class="text-box" placeholder="Enter Admin PIN" onkeydown="if(event.key==='Enter') unlockRecords();" />
+        <button type="button" class="green-btn" onclick="unlockRecords()">Unlock Dashboard</button>
         <div id="pinError" class="error" style="margin-top: 8px; font-size: 0.88rem;"></div>
       </div>
 
       <div class="card" id="unlockedDashboard" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-          <h3 style="margin: 0; font-size: 1.05rem; color: var(--primary);">Attendance Records</h3>
-          <button type="button" id="refreshBtn" class="small-btn" onclick="fetchRecords()">Refresh</button>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <h3 style="margin: 0; font-size: 1.08rem; color: var(--primary);">Class Attendance Dashboard</h3>
+          <button type="button" id="refreshBtn" class="small-btn" onclick="fetchRecords()">Refresh Data</button>
+        </div>
+
+        <div class="dashboard-banner">
+          <div class="dashboard-title">Class Attendance Overview</div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-num" id="kpiTotalStudents">0</div>
+              <div class="kpi-label">Total students</div>
+              <div class="kpi-sub">Class roster</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num" id="kpiPresent">0</div>
+              <div class="kpi-label">Present</div>
+              <div class="kpi-sub" id="kpiPresentSub">Selected view</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num" id="kpiNotMarked">0</div>
+              <div class="kpi-label">Not marked</div>
+              <div class="kpi-sub" id="kpiNotMarkedSub">For selected date</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num" id="kpiTodayPct">0%</div>
+              <div class="kpi-label">Today's attendance</div>
+              <div class="kpi-sub" id="kpiTodayDetail">0 of 0 marked today</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-subtabs">
+          <button type="button" id="subtabAttendance" class="subtab-btn active" onclick="switchAdminSubtab('attendance')">Monitor &amp; Reports</button>
+          <button type="button" id="subtabMissing" class="subtab-btn" onclick="switchAdminSubtab('missing')">Not Marked List</button>
+          <button type="button" id="subtabRoster" class="subtab-btn" onclick="switchAdminSubtab('roster')">Manage Students</button>
         </div>
 
         <div class="filters-grid">
           <div>
-            <label for="filterCourse">Course</label>
-            <select id="filterCourse" onchange="applyFilters()">
-              <option value="ALL">All Courses</option>
+            <label for="filterPeriod">Report Range</label>
+            <select id="filterPeriod" onchange="applyFilters()">
+              <option value="ALL">All Records</option>
+              <option value="DAILY">Daily (Selected Date)</option>
+              <option value="WEEKLY">Weekly (Last 7 Days)</option>
+              <option value="MONTHLY">Monthly (Current Month)</option>
             </select>
           </div>
           <div>
-            <label for="filterWeek">Week</label>
-            <select id="filterWeek" onchange="applyFilters()">
-              <option value="ALL">All Weeks</option>
+            <label for="filterDate">Date</label>
+            <input type="date" id="filterDate" class="text-box" onchange="applyFilters()" />
+          </div>
+          <div>
+            <label for="filterCourse">Course</label>
+            <select id="filterCourse" onchange="applyFilters()">
+              <option value="ALL">All Courses</option>
             </select>
           </div>
           <div>
@@ -509,27 +674,65 @@
         </div>
 
         <div class="summary-bar">
-          <span id="recordCount" style="font-size: 0.88rem; font-weight: 600; color: var(--muted);">0 record(s)</span>
+          <span id="recordCount" style="font-size: 0.88rem; font-weight: 700; color: var(--muted);">0 record(s)</span>
           <div class="action-btns">
-            <button type="button" class="pdf-btn" onclick="window.print()">Print / PDF</button>
+            <button type="button" class="pdf-btn" onclick="window.print()">Export PDF / Print</button>
+            <button type="button" class="excel-btn" onclick="exportFilteredExcel()">Export Excel (.xls)</button>
             <button type="button" class="export-btn" onclick="exportFilteredCSV()">Export CSV</button>
           </div>
         </div>
 
-        <div id="recordsContainer"></div>
+        <div id="adminStatusBanner" class="status-msg" style="text-align: left;"></div>
+
+        <!-- Section 1: Attendance Logs + Correction Tools -->
+        <div id="panelAttendance">
+          <div id="recordsContainer"></div>
+        </div>
+
+        <!-- Section 2: Not Marked Students -->
+        <div id="panelMissing" style="display: none;">
+          <div id="missingContainer" style="margin-top: 12px;"></div>
+        </div>
+
+        <!-- Section 3: View & Manage Students -->
+        <div id="panelRoster" style="display: none;">
+          <div class="roster-form-grid">
+            <div>
+              <label for="newStudentId" class="field-label" style="font-size:0.8rem;">Index Number / ID</label>
+              <input type="text" id="newStudentId" class="text-box" placeholder="e.g. 21009023" />
+            </div>
+            <div>
+              <label for="newStudentName" class="field-label" style="font-size:0.8rem;">Full Name</label>
+              <input type="text" id="newStudentName" class="text-box" placeholder="SURNAME, First Name" />
+            </div>
+            <div>
+              <label for="newStudentProg" class="field-label" style="font-size:0.8rem;">Programme</label>
+              <input type="text" id="newStudentProg" class="text-box" value="DIPLOMA IN ELECTRICAL ENGINEERING" />
+            </div>
+            <div>
+              <label for="newStudentGroup" class="field-label" style="font-size:0.8rem;">Group</label>
+              <input type="text" id="newStudentGroup" class="text-box" value="Group B" />
+            </div>
+          </div>
+          <div class="controls-row" style="margin-top: 10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="small-btn" style="background: var(--accent); color:#fff; border:none; padding:9px 14px;" onclick="addOrUpdateStudent()">Add / Save Student</button>
+            <button type="button" class="small-btn" onclick="resetStudentInputs()">Clear Fields</button>
+          </div>
+          <div id="rosterContainer" style="margin-top: 12px;"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiINwPkR6gZnfiwRZzP-GnsoPtZJdYdd-fqdA9ighdMQXovN3UrZ2rxXDIv46WJNDd/exec";
-    const SHEET_ID = "1ceQVIunf_60Wfokkly-yAsquGawb7ZPjqAoPeMCMmoM";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiINwPkR6gZnfiwRZzP-GnsoPtZJdYdd-fqdA9ighdMQXovN3UrZ2rxXDIv46
+          const SHEET_ID = "1ceQVIunf_60Wfokkly-yAsquGawb7ZPjqAoPeMCMmoM";
     const ADMIN_PIN = "7070";
     const CAMPUS_LAT = 4.9096891;
     const CAMPUS_LNG = -1.7563048;
     const MAX_DISTANCE_METERS = 1200;
 
-    // Optional local fallback: { "21009023": { name: "YIADOM, Frederick Boakye", programme: "DIPLOMA IN ELECTRICAL ENGINEERING", course: "BEEE107 - APPLIED ELECTRICITY" } }
+    // Optional seed roster: { "21009023": { name: "YIADOM, Frederick Boakye", programme: "DIPLOMA IN ELECTRICAL ENGINEERING", group: "Group B" } }
     const LOCAL_ROSTER = {};
 
     const SCHEDULE = [
@@ -548,18 +751,61 @@
       { day: "Wednesday", start: "16:00", end: "18:00", code: "PCOS101", name: "COMMUNICATION SKILLS", venue: "AUDITORIUM", lecturer: "FLORA OHENE ASANTE", group: "Group B" },
 
       // Thursday
-      { day: "Thursday", start: "08:00", end: "10:00", code: "PAS111", name: "AFRICAN STUDIES", venue: "AUDITORIUM", lecturer: "MR. PETER YANKSON", group: "Group A" },
-      { day: "Thursday", start: "10:00", end: "12:00", code: "BEEE107", name: "APPLIED ELECTRICITY", venue: "ODURO BLOCK TF2", lecturer: "MR. DACOSTA ASANTE", group: "Group B" }
+      { day: "Thursday", start: "10:00", end: "12:00", code: "BEEE107", name: "APPLIED ELECTRICITY", venue: "ODURO BLOCK TF2", lecturer: "MR. DACOSTA ASANTE", group: "Group B" },
+      { day: "Thursday", start: "12:00", end: "14:00", code: "PAS111", name: "AFRICAN STUDIES", venue: "AUDITORIUM", lecturer: "MR. PETER YANKSON", group: "Group A" }
     ];
 
     const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const ROSTER_STORAGE_KEY = `eng_roster_${SHEET_ID}`;
+
     let allRecords = [];
     let filteredRecords = [];
-    let rosterMap = { ...LOCAL_ROSTER };
-    let rosterLoaded = false;
+    let rosterMap = loadSavedRoster();
+    let rosterLoadedFromSheet = false;
     let manualOverride = false;
     let isUnlocked = false;
     let lastRenderedKey = "";
+    let activeAdminSubtab = "attendance";
+
+    function loadSavedRoster() {
+      const merged = { ...LOCAL_ROSTER };
+      try {
+        const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.assign(merged, parsed);
+        }
+      } catch (_) {}
+      return merged;
+    }
+
+    function saveRosterToStorage() {
+      try {
+        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(rosterMap));
+      } catch (_) {}
+    }
+
+    function syncRosterFromRecords(records) {
+      let changed = false;
+      records.forEach(r => {
+        const id = String(r.studentId || "").trim();
+        const name = String(r.fullName || "").trim();
+        if (id && name && !rosterMap[id]) {
+          rosterMap[id] = {
+            name,
+            programme: String(r.programme || "DIPLOMA IN ELECTRICAL ENGINEERING").trim(),
+            group: String(r.group || "Group B").trim(),
+            course: ""
+          };
+          changed = true;
+        }
+      });
+      if (changed) saveRosterToStorage();
+    }
+
+    function getTodayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
 
     function toMinutes(hhmm) {
       const parts = hhmm.split(":");
@@ -604,15 +850,30 @@
         recordsView.style.display = "block";
         tabSign.classList.remove("active");
         tabRecords.classList.add("active");
-        if (isUnlocked && !allRecords.length) {
-          fetchRecords();
+        if (isUnlocked) {
+          if (!allRecords.length) fetchRecords();
+          else applyFilters();
         }
       }
     }
 
+    function switchAdminSubtab(subtab) {
+      activeAdminSubtab = subtab;
+      document.getElementById("subtabAttendance").classList.toggle("active", subtab === "attendance");
+      document.getElementById("subtabMissing").classList.toggle("active", subtab === "missing");
+      document.getElementById("subtabRoster").classList.toggle("active", subtab === "roster");
+
+      document.getElementById("panelAttendance").style.display = subtab === "attendance" ? "block" : "none";
+      document.getElementById("panelMissing").style.display = subtab === "missing" ? "block" : "none";
+      document.getElementById("panelRoster").style.display = subtab === "roster" ? "block" : "none";
+
+      if (subtab === "missing") renderMissingStudents();
+      if (subtab === "roster") renderRosterManager();
+    }
+
     async function loadRosterIfNeeded() {
-      if (rosterLoaded) return;
-      rosterLoaded = true;
+      if (rosterLoadedFromSheet) return;
+      rosterLoadedFromSheet = true;
       try {
         const res = await fetch(`${SCRIPT_URL}?action=roster&sheetId=${encodeURIComponent(SHEET_ID)}&t=${Date.now()}`);
         const data = await res.json();
@@ -623,15 +884,16 @@
               rosterMap[id] = {
                 name: String(s.fullName || s.name || "").trim(),
                 programme: String(s.programme || s.program || "DIPLOMA IN ELECTRICAL ENGINEERING").trim(),
+                group: String(s.group || "Group B").trim(),
                 course: String(s.course || s.courseCode || "").trim()
               };
             }
           });
+          saveRosterToStorage();
           onIndexNumberChange();
+          if (isUnlocked) applyFilters();
         }
-      } catch (_) {
-        // Falls back smoothly to manual entry if roster endpoint isn't active
-      }
+      } catch (_) {}
     }
 
     function enableManualEntry() {
@@ -677,7 +939,7 @@
 
       if (student && student.name && !manualOverride) {
         nameBox.textContent = student.name;
-                courseBox.textContent = student.course || activeCourse;
+        courseBox.textContent = student.course || activeCourse;
         progBox.textContent = student.programme || "DIPLOMA IN ELECTRICAL ENGINEERING";
 
         nameBox.style.display = "flex";
@@ -841,6 +1103,16 @@
           const courseVal = document.getElementById("manualCourseInput").value.trim();
           const programmeVal = document.getElementById("manualProgInput").value.trim();
 
+          if (studentIdVal && fullNameVal && !rosterMap[studentIdVal]) {
+            rosterMap[studentIdVal] = {
+              name: fullNameVal,
+              programme: programmeVal || "DIPLOMA IN ELECTRICAL ENGINEERING",
+              group: active.group,
+              course: ""
+            };
+            saveRosterToStorage();
+          }
+
           const payload = {
             sheetId: SHEET_ID,
             date: now.toISOString().slice(0, 10),
@@ -935,6 +1207,8 @@
       if (pin === ADMIN_PIN) {
         isUnlocked = true;
         pinError.textContent = "";
+        const dateInput = document.getElementById("filterDate");
+        if (dateInput && !dateInput.value) dateInput.value = getTodayISO();
         document.getElementById("lockScreen").style.display = "none";
         document.getElementById("unlockedDashboard").style.display = "block";
         fetchRecords();
@@ -958,7 +1232,11 @@
         if (!data || data.status !== "success" || !Array.isArray(data.records)) {
           throw new Error("Invalid response format");
         }
-        allRecords = data.records;
+        allRecords = data.records.map((rec, idx) => ({
+          ...rec,
+          _idx: rec._idx !== undefined ? rec._idx : idx
+        }));
+        syncRosterFromRecords(allRecords);
         populateFilterOptions(allRecords);
         applyFilters();
       } catch (err) {
@@ -968,6 +1246,7 @@
             Unable to connect: ${err && err.message ? err.message : String(err)}
           </div>
         `;
+        updateDashboardKPIs([]);
       } finally {
         refreshBtn.disabled = false;
       }
@@ -975,51 +1254,112 @@
 
     function populateFilterOptions(records) {
       const courseSelect = document.getElementById("filterCourse");
-      const weekSelect = document.getElementById("filterWeek");
       const daySelect = document.getElementById("filterDay");
 
       const prevCourse = courseSelect.value;
-      const prevWeek = weekSelect.value;
       const prevDay = daySelect.value;
 
-      const courses = [...new Set(records.map(r => r.courseCode).filter(Boolean))].sort();
-      const weeks = [...new Set(records.map(r => r.week).filter(Boolean))].sort();
+      const scheduleCodes = SCHEDULE.map(s => s.code);
+      const recordCodes = records.map(r => r.courseCode).filter(Boolean);
+      const courses = [...new Set([...scheduleCodes, ...recordCodes])].sort();
       const days = [...new Set(records.map(r => r.day).filter(Boolean))].sort();
 
       courseSelect.innerHTML = `<option value="ALL">All Courses</option>` +
         courses.map(c => `<option value="${c}">${c}</option>`).join("");
-      weekSelect.innerHTML = `<option value="ALL">All Weeks</option>` +
-        weeks.map(w => `<option value="${w}">${w}</option>`).join("");
       daySelect.innerHTML = `<option value="ALL">All Days</option>` +
         days.map(d => `<option value="${d}">${d}</option>`).join("");
 
       if (courses.includes(prevCourse)) courseSelect.value = prevCourse;
-      if (weeks.includes(prevWeek)) weekSelect.value = prevWeek;
       if (days.includes(prevDay)) daySelect.value = prevDay;
     }
 
+    function isWithinPeriod(recDateStr, period, selectedDateStr) {
+      if (period === "ALL") return true;
+      const cleanDate = String(recDateStr || "").slice(0, 10);
+      if (!cleanDate) return false;
+
+      const refDateStr = selectedDateStr || getTodayISO();
+      if (period === "DAILY") {
+        return cleanDate === refDateStr;
+      }
+
+      const recDate = new Date(`${cleanDate}T00:00:00`);
+      const refDate = new Date(`${refDateStr}T00:00:00`);
+      if (isNaN(recDate.getTime()) || isNaN(refDate.getTime())) return false;
+
+      if (period === "WEEKLY") {
+        const diffDays = (refDate - recDate) / (1000 * 60 * 60 * 24);
+        return diffDays >= 0 && diffDays < 7;
+      }
+
+      if (period === "MONTHLY") {
+        return (
+          recDate.getFullYear() === refDate.getFullYear() &&
+          recDate.getMonth() === refDate.getMonth()
+        );
+      }
+
+      return true;
+    }
+
     function applyFilters() {
+      const periodVal = document.getElementById("filterPeriod").value;
+      const dateVal = document.getElementById("filterDate").value || getTodayISO();
       const cVal = document.getElementById("filterCourse").value;
-      const wVal = document.getElementById("filterWeek").value;
       const dVal = document.getElementById("filterDay").value;
       const qVal = document.getElementById("searchStudent").value.trim().toLowerCase();
 
-      filteredRecords = allRecords.filter(r =>
-        (cVal === "ALL" || r.courseCode === cVal) &&
-        (wVal === "ALL" || r.week === wVal) &&
-        (dVal === "ALL" || r.day === dVal) &&
-        (
+      filteredRecords = allRecords.filter(r => {
+        const matchesCourse = cVal === "ALL" || r.courseCode === cVal;
+        const matchesDay = dVal === "ALL" || r.day === dVal;
+        const matchesPeriod = isWithinPeriod(r.date, periodVal, dateVal);
+        const matchesQuery =
           !qVal ||
           String(r.studentId || "").toLowerCase().includes(qVal) ||
-          String(r.fullName || "").toLowerCase().includes(qVal)
-        )
-      );
+          String(r.fullName || "").toLowerCase().includes(qVal);
+        return matchesCourse && matchesDay && matchesPeriod && matchesQuery;
+      });
 
+      updateDashboardKPIs(filteredRecords, dateVal, cVal);
+      renderAttendanceTable();
+      if (activeAdminSubtab === "missing") renderMissingStudents();
+      if (activeAdminSubtab === "roster") renderRosterManager();
+    }
+
+    function updateDashboardKPIs(currentFiltered, selectedDate, selectedCourse) {
+      const totalStudents = Object.keys(rosterMap).length;
+      const presentIds = new Set(
+        currentFiltered.map(r => String(r.studentId || "").trim()).filter(Boolean)
+      );
+      const presentCount = presentIds.size;
+
+      const dayRecords = allRecords.filter(r => {
+        const dMatch = String(r.date || "").slice(0, 10) === selectedDate;
+        const cMatch = selectedCourse === "ALL" || r.courseCode === selectedCourse;
+        return dMatch && cMatch;
+      });
+      const dayPresentIds = new Set(
+        dayRecords.map(r => String(r.studentId || "").trim()).filter(Boolean)
+      );
+      const dayPresentCount = dayPresentIds.size;
+      const notMarkedCount = Math.max(totalStudents - dayPresentCount, 0);
+      const pct = totalStudents > 0 ? Math.round((dayPresentCount / totalStudents) * 100) : 0;
+
+      document.getElementById("kpiTotalStudents").textContent = String(totalStudents);
+      document.getElementById("kpiPresent").textContent = String(presentCount);
+      document.getElementById("kpiPresentSub").textContent = `${currentFiltered.length} log row(s)`;
+      document.getElementById("kpiNotMarked").textContent = String(notMarkedCount);
+      document.getElementById("kpiNotMarkedSub").textContent = `On ${selectedDate}`;
+      document.getElementById("kpiTodayPct").textContent = `${pct}%`;
+      document.getElementById("kpiTodayDetail").textContent = `${dayPresentCount} of ${totalStudents} on ${selectedDate}`;
+    }
+
+    function renderAttendanceTable() {
       document.getElementById("recordCount").textContent = `Showing ${filteredRecords.length} record(s)`;
       const container = document.getElementById("recordsContainer");
 
       if (!filteredRecords.length) {
-        container.innerHTML = `<p style="color: var(--muted); margin-top: 12px;">No matching attendance records found.</p>`;
+        container.innerHTML = `<p style="color: var(--muted); margin-top: 12px;">No matching attendance records found for this filter.</p>`;
         return;
       }
 
@@ -1041,25 +1381,34 @@
                   <tr>
                     <th>Date</th>
                     <th>Time</th>
-                    <th>Week</th>
                     <th>Day</th>
                     <th>Group</th>
                     <th>Student ID</th>
                     <th>Full Name</th>
+                    <th>Status</th>
+                    <th>Correct</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${rows.map(r => `
-                    <tr>
-                      <td>${r.date || ""}</td>
-                      <td>${r.time || ""}</td>
-                      <td>${r.week || ""}</td>
-                      <td>${r.day || ""}</td>
-                      <td>${r.group || ""}</td>
-                      <td>${r.studentId || ""}</td>
-                      <td>${r.fullName || ""}</td>
-                    </tr>
-                  `).join("")}
+                  ${rows.map(r => {
+                    const rowKey = `${r._idx}|${r.date || ""}|${r.studentId || ""}|${r.courseCode || ""}`;
+                    const encodedKey = encodeURIComponent(rowKey);
+                    return `
+                      <tr>
+                        <td>${r.date || ""}</td>
+                        <td>${r.time || ""}</td>
+                        <td>${r.day || ""}</td>
+                        <td>${r.group || ""}</td>
+                        <td>${r.studentId || ""}</td>
+                        <td>${r.fullName || ""}</td>
+                        <td><span class="pill-present">Present</span></td>
+                        <td>
+                          <button type="button" class="small-btn" onclick="editAttendanceRecord('${encodedKey}')">Edit</button>
+                          <button type="button" class="danger-btn" onclick="deleteAttendanceRecord('${encodedKey}')">Delete</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
                 </tbody>
               </table>
             </div>
@@ -1068,20 +1417,339 @@
       }).join("");
     }
 
+    function findRecordByEncodedKey(encodedKey) {
+      const decoded = decodeURIComponent(encodedKey);
+      const parts = decoded.split("|");
+      const targetIdx = Number(parts[0]);
+      return allRecords.findIndex(r => Number(r._idx) === targetIdx);
+    }
+
+    async function editAttendanceRecord(encodedKey) {
+      const idx = findRecordByEncodedKey(encodedKey);
+      if (idx === -1) return;
+      const rec = allRecords[idx];
+
+      const newName = prompt("Correct Student Full Name:", rec.fullName || "");
+      if (newName === null) return;
+      const newCourse = prompt("Correct Course Code (e.g. PAS111):", rec.courseCode || "");
+      if (newCourse === null) return;
+      const newTime = prompt("Correct Time (HH:MM:SS):", rec.time || "");
+      if (newTime === null) return;
+
+      const updated = {
+        ...rec,
+        fullName: newName.trim() || rec.fullName,
+        courseCode: newCourse.trim() || rec.courseCode,
+        time: newTime.trim() || rec.time
+      };
+
+      allRecords[idx] = updated;
+      populateFilterOptions(allRecords);
+      applyFilters();
+      setAdminBanner(`Updated attendance record for ${updated.studentId} (${updated.fullName}).`, "success");
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "updateRecord",
+            sheetId: SHEET_ID,
+            record: updated
+          })
+        });
+      } catch (_) {}
+    }
+
+    async function deleteAttendanceRecord(encodedKey) {
+      const idx = findRecordByEncodedKey(encodedKey);
+      if (idx === -1) return;
+      const rec = allRecords[idx];
+
+      if (!confirm(`Remove attendance record for ${rec.fullName || rec.studentId} on ${rec.date || ""}?`)) {
+        return;
+      }
+
+      allRecords.splice(idx, 1);
+      populateFilterOptions(allRecords);
+      applyFilters();
+      setAdminBanner(`Deleted attendance record for ${rec.studentId}.`, "success");
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "deleteRecord",
+            sheetId: SHEET_ID,
+            record: rec
+          })
+        });
+      } catch (_) {}
+    }
+
+    function renderMissingStudents() {
+      const container = document.getElementById("missingContainer");
+      const selectedDate = document.getElementById("filterDate").value || getTodayISO();
+      const selectedCourse = document.getElementById("filterCourse").value;
+
+      const rosterEntries = Object.entries(rosterMap);
+      if (!rosterEntries.length) {
+        container.innerHTML = `<p style="color: var(--muted);">No students in class roster yet. Add students under <strong>Manage Students</strong> or mark attendance first.</p>`;
+        return;
+      }
+
+      const presentSet = new Set(
+        allRecords
+          .filter(r => {
+            const dMatch = String(r.date || "").slice(0, 10) === selectedDate;
+            const cMatch = selectedCourse === "ALL" || r.courseCode === selectedCourse;
+            return dMatch && cMatch;
+          })
+          .map(r => String(r.studentId || "").trim())
+      );
+
+      const missing = rosterEntries
+        .filter(([id]) => !presentSet.has(String(id).trim()))
+        .sort((a, b) => String(a[1].name || "").localeCompare(String(b[1].name || "")));
+
+      if (!missing.length) {
+        container.innerHTML = `<div class="course-group"><div class="course-group-header">All ${rosterEntries.length} roster students are marked for ${selectedDate}.</div></div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="course-group">
+          <div class="course-group-header">Not Marked on ${selectedDate} (${missing.length})</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Group</th>
+                  <th>Status</th>
+                  <th>Quick Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${missing.map(([id, info]) => `
+                  <tr>
+                    <td>${id}</td>
+                    <td>${info.name || ""}</td>
+                    <td>${info.group || "Group B"}</td>
+                    <td><span class="pill-missing">Not Marked</span></td>
+                    <td>
+                      <button type="button" class="small-btn" onclick="manualMarkStudentPresent('${encodeURIComponent(id)}')">Mark Present Now</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function manualMarkStudentPresent(encodedId) {
+      const studentId = decodeURIComponent(encodedId);
+      const student = rosterMap[studentId];
+      if (!student) return;
+
+      const selectedDate = document.getElementById("filterDate").value || getTodayISO();
+      const selectedCourseCode = document.getElementById("filterCourse").value;
+      const schedMatch = SCHEDULE.find(s => s.code === selectedCourseCode) || SCHEDULE[0];
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 8);
+
+      const newRec = {
+        _idx: Date.now() + Math.floor(Math.random() * 1000),
+        sheetId: SHEET_ID,
+        date: selectedDate,
+        time: timeStr,
+        day: schedMatch ? schedMatch.day : DAYS[new Date(`${selectedDate}T00:00:00`).getDay()],
+        courseCode: schedMatch ? schedMatch.code : "PAS111",
+        courseName: schedMatch ? schedMatch.name : "AFRICAN STUDIES",
+        courseDisplay: `${schedMatch ? schedMatch.code : "PAS111"} - ${schedMatch ? schedMatch.name : "AFRICAN STUDIES"}`,
+        programme: student.programme || "DIPLOMA IN ELECTRICAL ENGINEERING",
+        group: student.group || "Group A",
+        venue: schedMatch ? schedMatch.venue : "AUDITORIUM",
+        studentId,
+        fullName: student.name || studentId
+      };
+
+      allRecords.unshift(newRec);
+      populateFilterOptions(allRecords);
+      applyFilters();
+      setAdminBanner(`Marked ${newRec.fullName} (${studentId}) as Present for ${selectedDate}.`, "success");
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(newRec)
+        });
+      } catch (_) {}
+    }
+
+    function renderRosterManager() {
+      const container = document.getElementById("rosterContainer");
+      const entries = Object.entries(rosterMap).sort((a, b) =>
+        String(a[1].name || "").localeCompare(String(b[1].name || ""))
+      );
+
+      if (!entries.length) {
+        container.innerHTML = `<p style="color: var(--muted);">No students in the class roster yet. Use the form above to add students.</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="course-group">
+          <div class="course-group-header">Class Roster (${entries.length} Students)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Programme</th>
+                  <th>Group</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${entries.map(([id, info]) => {
+                  const encId = encodeURIComponent(id);
+                  return `
+                    <tr>
+                      <td>${id}</td>
+                      <td>${info.name || ""}</td>
+                      <td>${info.programme || "DIPLOMA IN ELECTRICAL ENGINEERING"}</td>
+                      <td>${info.group || "Group B"}</td>
+                      <td>
+                        <button type="button" class="small-btn" onclick="prefillStudentEdit('${encId}')">Edit</button>
+                        <button type="button" class="danger-btn" onclick="removeStudentFromRoster('${encId}')">Remove</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function prefillStudentEdit(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const info = rosterMap[id];
+      if (!info) return;
+      document.getElementById("newStudentId").value = id;
+      document.getElementById("newStudentName").value = info.name || "";
+      document.getElementById("newStudentProg").value = info.programme || "DIPLOMA IN ELECTRICAL ENGINEERING";
+      document.getElementById("newStudentGroup").value = info.group || "Group B";
+    }
+
+    function resetStudentInputs() {
+      document.getElementById("newStudentId").value = "";
+      document.getElementById("newStudentName").value = "";
+      document.getElementById("newStudentProg").value = "DIPLOMA IN ELECTRICAL ENGINEERING";
+      document.getElementById("newStudentGroup").value = "Group B";
+    }
+
+    function addOrUpdateStudent() {
+      const id = document.getElementById("newStudentId").value.trim();
+      const name = document.getElementById("newStudentName").value.trim();
+      const programme = document.getElementById("newStudentProg").value.trim() || "DIPLOMA IN ELECTRICAL ENGINEERING";
+      const group = document.getElementById("newStudentGroup").value.trim() || "Group B";
+
+      if (!id || !name) {
+        setAdminBanner("Please enter both Student ID and Full Name.", "error");
+        return;
+      }
+
+      rosterMap[id] = {
+        ...(rosterMap[id] || {}),
+        name,
+        programme,
+        group
+      };
+      saveRosterToStorage();
+      resetStudentInputs();
+      applyFilters();
+      setAdminBanner(`Saved ${name} (${id}) in the class roster.`, "success");
+    }
+
+    function removeStudentFromRoster(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const info = rosterMap[id];
+      if (!confirm(`Remove ${info && info.name ? info.name : id} (${id}) from the class roster?`)) return;
+      delete rosterMap[id];
+      saveRosterToStorage();
+      applyFilters();
+      setAdminBanner(`Removed ${id} from the class roster.`, "success");
+    }
+
+    function setAdminBanner(msg, type) {
+      const el = document.getElementById("adminStatusBanner");
+      if (!el) return;
+      el.className = `status-msg ${type || ""}`;
+      el.style.textAlign = "left";
+      el.textContent = msg;
+    }
+
     function exportFilteredCSV() {
       if (!filteredRecords.length) return;
-      const headers = ["Date", "Time", "Week", "Day", "Course Code", "Course Name", "Group", "Student ID", "Full Name"];
+      const headers = ["Date", "Time", "Day", "Group", "Course Code", "Course Name", "Student ID", "Full Name", "Status"];
       const escapeCsv = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
       const csvRows = [headers.map(escapeCsv).join(",")].concat(
         filteredRecords.map(r => [
-          r.date, r.time, r.week, r.day, r.courseCode, r.courseName, r.group, r.studentId, r.fullName
+          r.date, r.time, r.day, r.group, r.courseCode, r.courseName, r.studentId, r.fullName, "Present"
         ].map(escapeCsv).join(","))
       );
       const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Attendance_Export_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportFilteredExcel() {
+      if (!filteredRecords.length) return;
+      const rowsHtml = filteredRecords.map(r => `
+        <tr>
+          <td>${r.date || ""}</td>
+          <td>${r.time || ""}</td>
+          <td>${r.day || ""}</td>
+          <td>${r.group || ""}</td>
+          <td>${r.courseCode || ""}</td>
+          <td>${r.courseName || ""}</td>
+          <td>${r.studentId || ""}</td>
+          <td>${r.fullName || ""}</td>
+          <td>Present</td>
+        </tr>
+      `).join("");
+
+      const tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8" /></head>
+        <body>
+          <table border="1">
+            <thead>
+              <tr>
+                <th>Date</th><th>Time</th><th>Day</th><th>Group</th>
+                <th>Course Code</th><th>Course Name</th><th>Student ID</th><th>Full Name</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob([tableHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Attendance_Export_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `Attendance_Report_${new Date().toISOString().slice(0, 10)}.xls`;
       a.click();
       URL.revokeObjectURL(url);
     }
