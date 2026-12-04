@@ -684,17 +684,14 @@
 
         <div id="adminStatusBanner" class="status-msg" style="text-align: left;"></div>
 
-        <!-- Section 1: Attendance Logs + Correction Tools -->
         <div id="panelAttendance">
           <div id="recordsContainer"></div>
         </div>
 
-        <!-- Section 2: Not Marked Students -->
         <div id="panelMissing" style="display: none;">
           <div id="missingContainer" style="margin-top: 12px;"></div>
         </div>
 
-        <!-- Section 3: View & Manage Students -->
         <div id="panelRoster" style="display: none;">
           <div class="roster-form-grid">
             <div>
@@ -725,8 +722,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiINwPkR6gZnfiwRZzP-GnsoPtZJdYdd-fqdA9ighdMQXovN3UrZ2rxXDIv46
-          const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiINwPkR6gZnfiwRZzP-GnsoPtZJdYdd-fqdA9ighdMQXovN3UrZ2rxXDIv46WJNDd/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiINwPkR6gZnfiwRZzP-GnsoPtZJdYdd-fqdA9ighdMQXovN3UrZ2rxXDIv46WJNDd/exec";
     const SHEET_ID = "1ceQVIunf_60Wfokkly-yAsquGawb7ZPjqAoPeMCMmoM";
     const ADMIN_PIN = "7070";
     const CAMPUS_LAT = 4.9096891;
@@ -1196,7 +1192,7 @@
         (geoErr) => {
           statusEl.className = "status-msg error";
           statusEl.textContent = `Location error: ${geoErr.message}`;
-          submitBtn.disabled = false ;
+          submitBtn.disabled = false;
         },
         { enableHighAccuracy: true, timeout: 10000 }
       );
@@ -1206,7 +1202,7 @@
       const pin = document.getElementById("pinInput").value.trim();
       const pinError = document.getElementById("pinError");
       if (pin === ADMIN_PIN) {
-        isUnlocked = true;
+        isUnlock ed = true;
         pinError.textContent = "";
         const dateInput = document.getElementById("filterDate");
         if (dateInput && !dateInput.value) dateInput.value = getTodayISO();
@@ -1704,7 +1700,8 @@
         filteredRecords.map(r => [
           r.date, r.time, r.day, r.group, r.courseCode, r.courseName, r.studentId, r.fullName, "Present"
         ].map(escapeCsv).join(","))
-              const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      );
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1760,5 +1757,3 @@
   </script>
 </body>
 </html>
-
-  
