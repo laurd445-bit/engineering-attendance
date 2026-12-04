@@ -729,7 +729,6 @@
     const CAMPUS_LNG = -1.7563048;
     const MAX_DISTANCE_METERS = 1200;
 
-    // Optional seed roster: { "21009023": { name: "YIADOM, Frederick Boakye", programme: "DIPLOMA IN ELECTRICAL ENGINEERING", group: "Group B" } }
     const LOCAL_ROSTER = {};
 
     const SCHEDULE = [
@@ -1202,7 +1201,7 @@
       const pin = document.getElementById("pinInput").value.trim();
       const pinError = document.getElementById("pinError");
       if (pin === ADMIN_PIN) {
-        isUnlock ed = true;
+        isUnlocked = true;
         pinError.textContent = "";
         const dateInput = document.getElementById("filterDate");
         if (dateInput && !dateInput.value) dateInput.value = getTodayISO();
