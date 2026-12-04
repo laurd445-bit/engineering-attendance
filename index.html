@@ -726,7 +726,8 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiINwPkR6gZnfiwRZzP-GnsoPtZJdYdd-fqdA9ighdMQXovN3UrZ2rxXDIv46
-          const SHEET_ID = "1ceQVIunf_60Wfokkly-yAsquGawb7ZPjqAoPeMCMmoM";
+          const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxiINwPkR6gZnfiwRZzP-GnsoPtZJdYdd-fqdA9ighdMQXovN3UrZ2rxXDIv46WJNDd/exec";
+    const SHEET_ID = "1ceQVIunf_60Wfokkly-yAsquGawb7ZPjqAoPeMCMmoM";
     const ADMIN_PIN = "7070";
     const CAMPUS_LAT = 4.9096891;
     const CAMPUS_LNG = -1.7563048;
@@ -1195,7 +1196,7 @@
         (geoErr) => {
           statusEl.className = "status-msg error";
           statusEl.textContent = `Location error: ${geoErr.message}`;
-          submitBtn.disabled = false;
+          submitBtn.disabled = false ;
         },
         { enableHighAccuracy: true, timeout: 10000 }
       );
@@ -1703,9 +1704,9 @@
         filteredRecords.map(r => [
           r.date, r.time, r.day, r.group, r.courseCode, r.courseName, r.studentId, r.fullName, "Present"
         ].map(escapeCsv).join(","))
-      );
-      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);      const a = document.createElement("a");
+              const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
       a.href = url;
       a.download = `Attendance_Export_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
@@ -1759,3 +1760,5 @@
   </script>
 </body>
 </html>
+
+  
